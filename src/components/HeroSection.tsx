@@ -69,7 +69,7 @@ const HeroSection = () => {
           </div>
 
           {/* Right Content - Profile Image */}
-          <div className="flex justify-center lg:justify-end animate-fade-in">
+          <div className="flex justify-center lg:justify-center animate-fade-in">
             <div className="relative">
               {/* Glow Effect */}
               <div className="absolute inset-0 bg-gold/20 rounded-full blur-3xl scale-90" />

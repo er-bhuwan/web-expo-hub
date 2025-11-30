@@ -1,17 +1,21 @@
 import { Button } from "@/components/ui/button";
 import { Sparkles, Star } from "lucide-react";
 import profileImage from "@/assets/bhuwan-sharma.jpg";
-
 const HeroSection = () => {
-  const stats = [
-    { value: "50+", label: "Happy Clients" },
-    { value: "100+", label: "Projects Done" },
-    { value: "48hrs", label: "Delivery" },
-    { value: "5★", label: "Reviews" },
-  ];
-
-  return (
-    <section id="home" className="min-h-screen hero-bg pt-24 md:pt-32 pb-16 relative overflow-hidden">
+  const stats = [{
+    value: "50+",
+    label: "Happy Clients"
+  }, {
+    value: "100+",
+    label: "Projects Done"
+  }, {
+    value: "48hrs",
+    label: "Delivery"
+  }, {
+    value: "5★",
+    label: "Reviews"
+  }];
+  return <section id="home" className="min-h-screen hero-bg pt-24 md:pt-32 pb-16 relative overflow-hidden">
       {/* Background Elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gold/5 rounded-full blur-3xl" />
@@ -30,9 +34,11 @@ const HeroSection = () => {
 
             {/* Headline */}
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-space leading-tight mb-6">
-              <span className="text-foreground">AI-Powered Digital</span>
+              <span className="text-foreground">Launch & Grow
+Your Business
+with Ready-to-Use</span>
               <br />
-              <span className="gradient-text">Solutions That Sell</span>
+              <span className="gradient-text">AI Based Digital Products /Services & Solutions</span>
             </h1>
 
             {/* Description */}
@@ -43,12 +49,10 @@ const HeroSection = () => {
 
             {/* Stats */}
             <div className="flex flex-wrap gap-6 md:gap-8 mb-8">
-              {stats.map((stat, index) => (
-                <div key={index} className="text-center">
+              {stats.map((stat, index) => <div key={index} className="text-center">
                   <div className="text-2xl md:text-3xl font-bold gradient-text">{stat.value}</div>
                   <div className="text-muted-foreground text-sm">{stat.label}</div>
-                </div>
-              ))}
+                </div>)}
             </div>
 
             {/* CTA Buttons */}
@@ -76,11 +80,7 @@ const HeroSection = () => {
               
               {/* Profile Ring */}
               <div className="profile-ring rounded-full animate-float relative z-10">
-                <img
-                  src={profileImage}
-                  alt="Bhuwan Sharma - Founder of WebExpo"
-                  className="w-72 h-72 md:w-96 md:h-96 rounded-full object-cover"
-                />
+                <img src={profileImage} alt="Bhuwan Sharma - Founder of WebExpo" className="w-72 h-72 md:w-96 md:h-96 rounded-full object-cover" />
               </div>
 
               {/* Floating Badge */}
@@ -91,8 +91,6 @@ const HeroSection = () => {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default HeroSection;

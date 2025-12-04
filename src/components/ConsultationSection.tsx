@@ -1,11 +1,15 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Calendar, Clock, Video, MessageSquare, Send, User, Mail, Phone } from "lucide-react";
+import { Calendar, Clock, Video, MessageSquare, Send, User, Mail, Phone, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+
+// CONFIGURATION - Replace these with your actual values
+const GOOGLE_SCRIPT_URL = ""; // Your Google Apps Script Web App URL
+const WHATSAPP_NUMBER = ""; // Your WhatsApp number with country code (e.g., "9779800000000")
+
 const ConsultationSection = () => {
-  const {
-    toast
-  } = useToast();
+  const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -13,19 +17,82 @@ const ConsultationSection = () => {
     service: "",
     message: ""
   });
-  const handleSubmit = (e: React.FormEvent) => {
+
+  const sendToGoogleSheets = async () => {
+    if (!GOOGLE_SCRIPT_URL) {
+      console.log("Google Script URL not configured");
+      return;
+    }
+    
+    try {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...formData,
+          timestamp: new Date().toISOString()
+        }),
+      });
+    } catch (error) {
+      console.error("Error sending to Google Sheets:", error);
+    }
+  };
+
+  const sendToWhatsApp = () => {
+    if (!WHATSAPP_NUMBER) {
+      console.log("WhatsApp number not configured");
+      return;
+    }
+
+    const message = `🔔 *New Consultation Request*
+    
+👤 *Name:* ${formData.name}
+📧 *Email:* ${formData.email}
+📱 *Phone:* ${formData.phone}
+🎯 *Service:* ${formData.service}
+💬 *Message:* ${formData.message}
+
+📅 *Submitted:* ${new Date().toLocaleString()}`;
+
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, "_blank");
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Consultation Request Sent!",
-      description: "I'll get back to you within 24 hours."
-    });
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      service: "",
-      message: ""
-    });
+    setIsSubmitting(true);
+
+    try {
+      // Send to Google Sheets
+      await sendToGoogleSheets();
+      
+      // Send to WhatsApp
+      sendToWhatsApp();
+
+      toast({
+        title: "Consultation Request Sent!",
+        description: "I'll get back to you within 24 hours."
+      });
+
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        service: "",
+        message: ""
+      });
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Something went wrong. Please try again.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
   const features = [{
     icon: Video,
@@ -123,9 +190,13 @@ const ConsultationSection = () => {
               message: e.target.value
             })} className="w-full bg-secondary border border-border rounded-xl py-4 px-4 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-gold transition-colors resize-none" />
 
-              <Button variant="gold" className="w-full" size="xl" type="submit">
-                <Send className="w-5 h-5" />
-                Book Free Consultation
+              <Button variant="gold" className="w-full" size="xl" type="submit" disabled={isSubmitting}>
+                {isSubmitting ? (
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                ) : (
+                  <Send className="w-5 h-5" />
+                )}
+                {isSubmitting ? "Sending..." : "Book Free Consultation"}
               </Button>
 
               <p className="text-center text-muted-foreground text-sm">

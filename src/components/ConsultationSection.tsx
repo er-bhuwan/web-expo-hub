@@ -5,7 +5,7 @@ import { useToast } from "@/hooks/use-toast";
 
 // CONFIGURATION - Replace these with your actual values
 const GOOGLE_SCRIPT_URL = ""; // Your Google Apps Script Web App URL
-const WHATSAPP_NUMBER = ""; // Your WhatsApp number with country code (e.g., "9779800000000")
+const WHATSAPP_NUMBER = "917597347677"; // Your WhatsApp number
 
 const ConsultationSection = () => {
   const { toast } = useToast();

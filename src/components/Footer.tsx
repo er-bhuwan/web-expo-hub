@@ -1,32 +1,40 @@
 import { Instagram, Linkedin, Twitter, Youtube, Mail, Phone, MapPin } from "lucide-react";
-
 const Footer = () => {
-  const socialLinks = [
-    { icon: Instagram, href: "#", label: "Instagram" },
-    { icon: Linkedin, href: "#", label: "LinkedIn" },
-    { icon: Twitter, href: "#", label: "Twitter" },
-    { icon: Youtube, href: "#", label: "YouTube" },
-  ];
-
-  const quickLinks = [
-    { href: "#home", label: "Home" },
-    { href: "#services", label: "Services" },
-    { href: "#work", label: "Portfolio" },
-    { href: "#packages", label: "Packages" },
-    { href: "#consultation", label: "Consultation" },
-  ];
-
-  const services = [
-    "48-Hour Websites",
-    "Social Media Content",
-    "Branding Kits",
-    "Virtual Tours",
-    "Landing Pages",
-    "SEO Optimization",
-  ];
-
-  return (
-    <footer className="bg-card border-t border-border">
+  const socialLinks = [{
+    icon: Instagram,
+    href: "#",
+    label: "Instagram"
+  }, {
+    icon: Linkedin,
+    href: "#",
+    label: "LinkedIn"
+  }, {
+    icon: Twitter,
+    href: "#",
+    label: "Twitter"
+  }, {
+    icon: Youtube,
+    href: "#",
+    label: "YouTube"
+  }];
+  const quickLinks = [{
+    href: "#home",
+    label: "Home"
+  }, {
+    href: "#services",
+    label: "Services"
+  }, {
+    href: "#work",
+    label: "Portfolio"
+  }, {
+    href: "#packages",
+    label: "Packages"
+  }, {
+    href: "#consultation",
+    label: "Consultation"
+  }];
+  const services = ["48-Hour Websites", "Social Media Content", "Branding Kits", "Virtual Tours", "Landing Pages", "SEO Optimization"];
+  return <footer className="bg-card border-t border-border">
       <div className="container mx-auto px-4 py-16">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
@@ -44,16 +52,9 @@ const Footer = () => {
               AI-powered digital solutions that help businesses grow. Fast, affordable, professional.
             </p>
             <div className="flex gap-3">
-              {socialLinks.map((social, index) => (
-                <a
-                  key={index}
-                  href={social.href}
-                  aria-label={social.label}
-                  className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:bg-gold hover:text-primary-foreground transition-all duration-300"
-                >
+              {socialLinks.map((social, index) => <a key={index} href={social.href} aria-label={social.label} className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:bg-gold hover:text-primary-foreground transition-all duration-300">
                   <social.icon className="w-5 h-5" />
-                </a>
-              ))}
+                </a>)}
             </div>
           </div>
 
@@ -61,16 +62,11 @@ const Footer = () => {
           <div>
             <h4 className="text-foreground font-semibold mb-6">Quick Links</h4>
             <ul className="space-y-3">
-              {quickLinks.map((link, index) => (
-                <li key={index}>
-                  <a
-                    href={link.href}
-                    className="text-muted-foreground hover:text-gold transition-colors text-sm"
-                  >
+              {quickLinks.map((link, index) => <li key={index}>
+                  <a href={link.href} className="text-muted-foreground hover:text-gold transition-colors text-sm">
                     {link.label}
                   </a>
-                </li>
-              ))}
+                </li>)}
             </ul>
           </div>
 
@@ -78,11 +74,9 @@ const Footer = () => {
           <div>
             <h4 className="text-foreground font-semibold mb-6">Services</h4>
             <ul className="space-y-3">
-              {services.map((service, index) => (
-                <li key={index}>
+              {services.map((service, index) => <li key={index}>
                   <span className="text-muted-foreground text-sm">{service}</span>
-                </li>
-              ))}
+                </li>)}
             </ul>
           </div>
 
@@ -98,8 +92,8 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-gold" />
-                <a href="tel:+919876543210" className="text-muted-foreground hover:text-gold transition-colors text-sm">
-                  +91 98765 43210
+                <a className="text-muted-foreground hover:text-gold transition-colors text-sm" href="tel:+917597347677">
+                  +91 7597347677
                 </a>
               </li>
               <li className="flex items-start gap-3">
@@ -127,8 +121,6 @@ const Footer = () => {
           </div>
         </div>
       </div>
-    </footer>
-  );
+    </footer>;
 };
-
 export default Footer;

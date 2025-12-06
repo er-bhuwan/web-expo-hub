@@ -86,19 +86,85 @@ const Footer = () => {
             <ul className="space-y-4">
               <li className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-gold" />
-                <a href="mailto:hello@webexpo.in" className="text-muted-foreground hover:text-gold transition-colors text-sm">
-                  hello@webexpo.in
+                <a className="text-muted-foreground hover:text-gold transition-colors text-sm" href="mailto:bhuwanadswork@gmail.com">
+                  bhuwanadswork@gmail.com
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-gold" />
-                <a className="text-muted-foreground hover:text-gold transition-colors text-sm" href="mailto:\u200Bbhuwanadswork@gmail.com">
-                  ​bhuwanadswork@gmail.com
+                <a className="text-muted-foreground hover:text-gold transition-colors text-sm" href="tel:+917597347677">
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  +91 7597347677
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-gold shrink-0" />
-                <span className="text-muted-foreground text-sm">
+                <span className="text-muted-foreground text-sm" href="tel:+9175973476">
                   India & Worldwide
                 </span>
               </li>

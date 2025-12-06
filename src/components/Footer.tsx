@@ -92,8 +92,8 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-gold" />
-                <a className="text-muted-foreground hover:text-gold transition-colors text-sm" href="tel:+917597347677">
-                  +91 7597347677
+                <a className="text-muted-foreground hover:text-gold transition-colors text-sm" href="mailto:\u200Bbhuwanadswork@gmail.com">
+                  ​bhuwanadswork@gmail.com
                 </a>
               </li>
               <li className="flex items-start gap-3">

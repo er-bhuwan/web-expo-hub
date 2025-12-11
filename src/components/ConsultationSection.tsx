@@ -124,10 +124,28 @@ const ConsultationSection = () => {
 
             {/* Features */}
             <div className="grid grid-cols-2 gap-4 mb-8">
-              {features.map((feature, index) => <div key={index} className="flex items-center gap-3 bg-card border border-border rounded-xl p-4">
-                  <feature.icon className="w-6 h-6 text-gold" />
-                  <span className="text-foreground text-sm font-medium">{feature.text}</span>
-                </div>)}
+              {features.map((feature, index) => {
+                if (feature.text === "1-on-1 Video Call") {
+                  return (
+                    <a 
+                      key={index} 
+                      href="https://call.whatsapp.com/video/qD0vCiZUvL3gytZGZlxZmc" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-3 bg-card border border-border rounded-xl p-4 hover:border-gold/50 hover:bg-card/80 transition-all duration-300"
+                    >
+                      <feature.icon className="w-6 h-6 text-gold" />
+                      <span className="text-foreground text-sm font-medium">{feature.text}</span>
+                    </a>
+                  );
+                }
+                return (
+                  <div key={index} className="flex items-center gap-3 bg-card border border-border rounded-xl p-4">
+                    <feature.icon className="w-6 h-6 text-gold" />
+                    <span className="text-foreground text-sm font-medium">{feature.text}</span>
+                  </div>
+                );
+              })}
             </div>
 
             {/* Trust Badge */}

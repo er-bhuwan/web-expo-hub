@@ -1,20 +1,25 @@
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const navLinks = [
-    { href: "#home", label: "Home" },
-    { href: "#services", label: "Services" },
-    { href: "#work", label: "Portfolio" },
-    { href: "#packages", label: "Packages" },
-    { href: "#consultation", label: "Consult" },
-  ];
-
-  return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border/50">
+  const navLinks = [{
+    href: "#home",
+    label: "Home"
+  }, {
+    href: "#services",
+    label: "Services"
+  }, {
+    href: "#work",
+    label: "Portfolio"
+  }, {
+    href: "#packages",
+    label: "Packages"
+  }, {
+    href: "#consultation",
+    label: "Consult"
+  }];
+  return <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border/50">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
@@ -30,15 +35,9 @@ const Header = () => {
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium"
-              >
+            {navLinks.map(link => <a key={link.href} href={link.href} className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium">
                 {link.label}
-              </a>
-            ))}
+              </a>)}
           </nav>
 
           {/* CTA Buttons */}
@@ -48,42 +47,28 @@ const Header = () => {
               Trusted by 50+ Brands
             </span>
             <Button variant="gold" size="sm">
-              Book Consultation
+               Video Consultation
             </Button>
           </div>
 
           {/* Mobile Menu Button */}
-          <button
-            className="md:hidden text-foreground"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
+          <button className="md:hidden text-foreground" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
 
         {/* Mobile Menu */}
-        {mobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-border/50">
+        {mobileMenuOpen && <div className="md:hidden py-4 border-t border-border/50">
             <nav className="flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
+              {navLinks.map(link => <a key={link.href} href={link.href} className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium" onClick={() => setMobileMenuOpen(false)}>
                   {link.label}
-                </a>
-              ))}
+                </a>)}
               <Button variant="gold" size="sm" className="mt-2">
                 Book Consultation
               </Button>
             </nav>
-          </div>
-        )}
+          </div>}
       </div>
-    </header>
-  );
+    </header>;
 };
-
 export default Header;

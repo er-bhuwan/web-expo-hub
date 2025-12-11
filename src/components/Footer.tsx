@@ -164,7 +164,7 @@ const Footer = () => {
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-gold shrink-0" />
-                <span className="text-muted-foreground text-sm" href="tel:+9175973476">
+                <span className="text-muted-foreground text-sm">
                   India & Worldwide
                 </span>
               </li>

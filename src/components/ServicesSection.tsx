@@ -80,7 +80,9 @@ const ServicesSection = () => {
             Get expert guidance on digital strategy, technology stack, and business growth. Book a personalized consultation session with me.
           </p>
           <a
-            href="#consultation"
+            href="https://call.whatsapp.com/video/qD0vCiZUvL3gytZGZlxZmc"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-gradient-to-r from-gold-dark via-gold to-gold-light text-primary-foreground font-bold px-8 py-4 rounded-xl hover:shadow-[0_0_30px_hsl(var(--gold)/0.5)] transition-all duration-300 hover:scale-105"
           >
             <Headphones className="w-5 h-5" />

@@ -1,4 +1,4 @@
-import { Globe, Instagram, Palette, Home, Target, FileText, Headphones } from "lucide-react";
+import { Globe, Instagram, Palette, Home, Target, FileText, Headphones, Video } from "lucide-react";
 
 const services = [
   {
@@ -79,15 +79,26 @@ const ServicesSection = () => {
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-6">
             Get expert guidance on digital strategy, technology stack, and business growth. Book a personalized consultation session with me.
           </p>
-          <a
-            href="https://call.whatsapp.com/video/qD0vCiZUvL3gytZGZlxZmc"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-gold-dark via-gold to-gold-light text-primary-foreground font-bold px-8 py-4 rounded-xl hover:shadow-[0_0_30px_hsl(var(--gold)/0.5)] transition-all duration-300 hover:scale-105"
-          >
-            <Headphones className="w-5 h-5" />
-            Book Appointment
-          </a>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href="https://call.whatsapp.com/video/qD0vCiZUvL3gytZGZlxZmc"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-gold-dark via-gold to-gold-light text-primary-foreground font-bold px-8 py-4 rounded-xl hover:shadow-[0_0_30px_hsl(var(--gold)/0.5)] transition-all duration-300 hover:scale-105"
+            >
+              <Video className="w-5 h-5" />
+              Start Video Consultation
+            </a>
+            <a
+              href="https://call.whatsapp.com/video/qD0vCiZUvL3gytZGZlxZmc"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 border-2 border-gold text-gold font-bold px-8 py-4 rounded-xl hover:bg-gold/10 transition-all duration-300"
+            >
+              <Headphones className="w-5 h-5" />
+              Book Appointment
+            </a>
+          </div>
         </div>
       </div>
     </section>

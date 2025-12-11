@@ -8,7 +8,9 @@ const GOOGLE_SCRIPT_URL = ""; // Your Google Apps Script Web App URL
 const WHATSAPP_NUMBER = "917597347677"; // Your WhatsApp number
 
 const ConsultationSection = () => {
-  const { toast } = useToast();
+  const {
+    toast
+  } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -17,36 +19,32 @@ const ConsultationSection = () => {
     service: "",
     message: ""
   });
-
   const sendToGoogleSheets = async () => {
     if (!GOOGLE_SCRIPT_URL) {
       console.log("Google Script URL not configured");
       return;
     }
-    
     try {
       await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
         headers: {
-          "Content-Type": "application/json",
+          "Content-Type": "application/json"
         },
         body: JSON.stringify({
           ...formData,
           timestamp: new Date().toISOString()
-        }),
+        })
       });
     } catch (error) {
       console.error("Error sending to Google Sheets:", error);
     }
   };
-
   const sendToWhatsApp = () => {
     if (!WHATSAPP_NUMBER) {
       console.log("WhatsApp number not configured");
       return;
     }
-
     const message = `🔔 *New Consultation Request*
     
 👤 *Name:* ${formData.name}
@@ -56,27 +54,22 @@ const ConsultationSection = () => {
 💬 *Message:* ${formData.message}
 
 📅 *Submitted:* ${new Date().toLocaleString()}`;
-
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank");
   };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-
     try {
       // Send to Google Sheets
       await sendToGoogleSheets();
-      
+
       // Send to WhatsApp
       sendToWhatsApp();
-
       toast({
         title: "Consultation Request Sent!",
         description: "I'll get back to you within 24 hours."
       });
-
       setFormData({
         name: "",
         email: "",
@@ -125,27 +118,17 @@ const ConsultationSection = () => {
             {/* Features */}
             <div className="grid grid-cols-2 gap-4 mb-8">
               {features.map((feature, index) => {
-                if (feature.text === "1-on-1 Video Call") {
-                  return (
-                    <a 
-                      key={index} 
-                      href="https://call.whatsapp.com/video/qD0vCiZUvL3gytZGZlxZmc" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-3 bg-card border border-border rounded-xl p-4 hover:border-gold/50 hover:bg-card/80 transition-all duration-300"
-                    >
+              if (feature.text === "1-on-1 Video Call") {
+                return <a key={index} href="https://call.whatsapp.com/video/qD0vCiZUvL3gytZGZlxZmc" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-card border border-border rounded-xl p-4 hover:border-gold/50 hover:bg-card/80 transition-all duration-300">
                       <feature.icon className="w-6 h-6 text-gold" />
                       <span className="text-foreground text-sm font-medium">{feature.text}</span>
-                    </a>
-                  );
-                }
-                return (
-                  <div key={index} className="flex items-center gap-3 bg-card border border-border rounded-xl p-4">
+                    </a>;
+              }
+              return <div key={index} className="flex items-center gap-3 bg-card border border-border rounded-xl p-4">
                     <feature.icon className="w-6 h-6 text-gold" />
                     <span className="text-foreground text-sm font-medium">{feature.text}</span>
-                  </div>
-                );
-              })}
+                  </div>;
+            })}
             </div>
 
             {/* Trust Badge */}
@@ -164,7 +147,7 @@ const ConsultationSection = () => {
 
           {/* Right Content - Form */}
           <div className="card-gradient border border-border rounded-2xl p-6 md:p-8">
-            <h3 className="text-xl font-semibold text-foreground mb-6">Request Your Free Consultation</h3>
+            <h3 className="text-xl font-semibold text-foreground mb-6">Request Your Book Service and Package</h3>
             
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="relative">
@@ -209,11 +192,7 @@ const ConsultationSection = () => {
             })} className="w-full bg-secondary border border-border rounded-xl py-4 px-4 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-gold transition-colors resize-none" />
 
               <Button variant="gold" className="w-full" size="xl" type="submit" disabled={isSubmitting}>
-                {isSubmitting ? (
-                  <Loader2 className="w-5 h-5 animate-spin" />
-                ) : (
-                  <Send className="w-5 h-5" />
-                )}
+                {isSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
                 {isSubmitting ? "Sending..." : "Book Free Consultation"}
               </Button>
 

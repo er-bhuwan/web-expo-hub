@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { ExternalLink, Instagram, Video } from "lucide-react";
 const websiteSamples = [{
+  title: "GetStall E-Commerce",
+  category: "Ecommerce",
+  image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80",
+  liveUrl: "https://getstall.lovable.app"
+}, {
   title: "Luxury Real Estate",
   category: "Real Estate",
   image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80"
@@ -64,15 +69,22 @@ const SampleWorkSection = () => {
 
         {/* Content */}
         {activeTab === "websites" && <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {websiteSamples.map((sample, index) => <div key={index} className="group relative rounded-2xl overflow-hidden border border-border hover:border-gold/50 transition-all duration-300">
+            {websiteSamples.map((sample, index) => {
+              const CardWrapper = sample.liveUrl ? 'a' : 'div';
+              const cardProps = sample.liveUrl ? { href: sample.liveUrl, target: "_blank", rel: "noopener noreferrer" } : {};
+              return <CardWrapper key={index} {...cardProps} className="group relative rounded-2xl overflow-hidden border border-border hover:border-gold/50 transition-all duration-300 cursor-pointer">
                 <img src={sample.image} alt={sample.title} className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                  <div>
-                    <span className="text-gold text-sm">{sample.category}</span>
-                    <h3 className="text-foreground font-semibold text-lg">{sample.title}</h3>
+                  <div className="flex items-center justify-between w-full">
+                    <div>
+                      <span className="text-gold text-sm">{sample.category}</span>
+                      <h3 className="text-foreground font-semibold text-lg">{sample.title}</h3>
+                    </div>
+                    {sample.liveUrl && <ExternalLink className="w-5 h-5 text-gold" />}
                   </div>
                 </div>
-              </div>)}
+              </CardWrapper>;
+            })}
           </div>}
 
         {activeTab === "posts" && <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

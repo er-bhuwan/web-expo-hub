@@ -29,7 +29,7 @@ const HeroSection = () => {
             {/* Badge */}
             <div className="inline-flex items-center gap-2 bg-secondary/50 border border-border rounded-full px-4 py-2 mb-6">
               <Sparkles className="w-4 h-4 text-gold" />
-              <span className="text-muted-foreground text-sm">Trusted by Property Developers & Brands</span>
+              <span className="text-muted-foreground text-sm">Trusted by Clients & Brands</span>
             </div>
 
             {/* Headline */}

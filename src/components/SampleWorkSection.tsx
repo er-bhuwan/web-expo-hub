@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ExternalLink, Instagram, Video } from "lucide-react";
+import { ExternalLink, Instagram, Video, Figma } from "lucide-react";
 const websiteSamples = [{
   title: "GetStall E-Commerce",
   category: "Ecommerce",
@@ -28,8 +28,33 @@ const websiteSamples = [{
   image: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=800&q=80"
 }];
 const instagramPosts = ["https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=400&q=80", "https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?w=400&q=80", "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400&q=80", "https://images.unsplash.com/photo-1557838923-2985c318be48?w=400&q=80", "https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=400&q=80", "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=400&q=80", "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=80", "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=400&q=80"];
+const figmaDesigns = [{
+  title: "FinTech Dashboard",
+  category: "Dashboard Design",
+  image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
+}, {
+  title: "Food Delivery App",
+  category: "UI/UX App Design",
+  image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80"
+}, {
+  title: "SaaS Landing Page",
+  category: "Landing Page",
+  image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&q=80"
+}, {
+  title: "Health & Fitness App",
+  category: "UI/UX App Design",
+  image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80"
+}, {
+  title: "E-Learning Dashboard",
+  category: "Dashboard Design",
+  image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=800&q=80"
+}, {
+  title: "Travel Booking App",
+  category: "UI/UX App Design",
+  image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80"
+}];
 const reelThumbnails = ["https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=400&q=80", "https://images.unsplash.com/photo-1533750516457-a7f992034fec?w=400&q=80", "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=400&q=80", "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=400&q=80", "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=400&q=80", "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&q=80"];
-type TabType = "websites" | "posts" | "reels";
+type TabType = "websites" | "posts" | "reels" | "figma";
 const SampleWorkSection = () => {
   const [activeTab, setActiveTab] = useState<TabType>("websites");
   const tabs = [{
@@ -44,6 +69,10 @@ const SampleWorkSection = () => {
     id: "reels" as TabType,
     label: "Reels",
     icon: Video
+  }, {
+    id: "figma" as TabType,
+    label: "Figma Designs",
+    icon: Figma
   }];
   return <section id="work" className="py-20 md:py-32">
       <div className="container mx-auto px-4">
@@ -103,6 +132,21 @@ const SampleWorkSection = () => {
                 <div className="absolute inset-0 bg-background/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                   <div className="w-12 h-12 rounded-full bg-gold/90 flex items-center justify-center">
                     <Video className="w-6 h-6 text-primary-foreground" />
+                  </div>
+                </div>
+              </div>)}
+          </div>}
+
+        {activeTab === "figma" && <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {figmaDesigns.map((design, index) => <div key={index} className="group relative rounded-2xl overflow-hidden border border-border hover:border-gold/50 transition-all duration-300">
+                <img src={design.image} alt={design.title} className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                  <div className="flex items-center justify-between w-full">
+                    <div>
+                      <span className="text-gold text-sm">{design.category}</span>
+                      <h3 className="text-foreground font-semibold text-lg">{design.title}</h3>
+                    </div>
+                    <Figma className="w-5 h-5 text-gold" />
                   </div>
                 </div>
               </div>)}

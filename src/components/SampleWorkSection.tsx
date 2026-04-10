@@ -28,8 +28,32 @@ const websiteSamples = [{
   image: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=800&q=80"
 }];
 const instagramPosts = ["https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=400&q=80", "https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?w=400&q=80", "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400&q=80", "https://images.unsplash.com/photo-1557838923-2985c318be48?w=400&q=80", "https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=400&q=80", "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=400&q=80", "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=80", "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=400&q=80"];
-const reelThumbnails = ["https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=400&q=80", "https://images.unsplash.com/photo-1533750516457-a7f992034fec?w=400&q=80", "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=400&q=80", "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=400&q=80", "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=400&q=80", "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&q=80"];
-type TabType = "websites" | "posts" | "reels";
+const figmaDesigns = [{
+  title: "FinTech Dashboard",
+  category: "Dashboard Design",
+  image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
+}, {
+  title: "Food Delivery App",
+  category: "UI/UX App Design",
+  image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80"
+}, {
+  title: "SaaS Landing Page",
+  category: "Landing Page",
+  image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&q=80"
+}, {
+  title: "Health & Fitness App",
+  category: "UI/UX App Design",
+  image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80"
+}, {
+  title: "E-Learning Dashboard",
+  category: "Dashboard Design",
+  image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=800&q=80"
+}, {
+  title: "Travel Booking App",
+  category: "UI/UX App Design",
+  image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80"
+}];
+type TabType = "websites" | "posts" | "reels" | "figma";
 const SampleWorkSection = () => {
   const [activeTab, setActiveTab] = useState<TabType>("websites");
   const tabs = [{

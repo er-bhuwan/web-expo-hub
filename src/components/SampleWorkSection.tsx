@@ -136,6 +136,21 @@ const SampleWorkSection = () => {
                 </div>
               </div>)}
           </div>}
+
+        {activeTab === "figma" && <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {figmaDesigns.map((design, index) => <div key={index} className="group relative rounded-2xl overflow-hidden border border-border hover:border-gold/50 transition-all duration-300">
+                <img src={design.image} alt={design.title} className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                  <div className="flex items-center justify-between w-full">
+                    <div>
+                      <span className="text-gold text-sm">{design.category}</span>
+                      <h3 className="text-foreground font-semibold text-lg">{design.title}</h3>
+                    </div>
+                    <Figma className="w-5 h-5 text-gold" />
+                  </div>
+                </div>
+              </div>)}
+          </div>}
       </div>
     </section>;
 };

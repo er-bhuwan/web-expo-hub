@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ExternalLink, Instagram, Video } from "lucide-react";
+import { ExternalLink, Instagram, Video, Figma } from "lucide-react";
 const websiteSamples = [{
   title: "GetStall E-Commerce",
   category: "Ecommerce",

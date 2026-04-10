@@ -53,6 +53,7 @@ const figmaDesigns = [{
   category: "UI/UX App Design",
   image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80"
 }];
+const reelThumbnails = ["https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=400&q=80", "https://images.unsplash.com/photo-1533750516457-a7f992034fec?w=400&q=80", "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=400&q=80", "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=400&q=80", "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=400&q=80", "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&q=80"];
 type TabType = "websites" | "posts" | "reels" | "figma";
 const SampleWorkSection = () => {
   const [activeTab, setActiveTab] = useState<TabType>("websites");
@@ -68,6 +69,10 @@ const SampleWorkSection = () => {
     id: "reels" as TabType,
     label: "Reels",
     icon: Video
+  }, {
+    id: "figma" as TabType,
+    label: "Figma Designs",
+    icon: Figma
   }];
   return <section id="work" className="py-20 md:py-32">
       <div className="container mx-auto px-4">

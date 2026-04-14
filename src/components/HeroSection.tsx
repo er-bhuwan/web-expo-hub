@@ -34,17 +34,15 @@ const HeroSection = () => {
 
             {/* Headline */}
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold font-space leading-tight mb-6">
-              <span className="text-foreground">Launch & Grow
-Your Business
-with Ready-to-Use</span>
+              <span className="text-foreground">Launch & Grow Your Business with Ready-to-Use</span>
               <br />
-              <span className="gradient-text">AI Based Digital Products /Services & Solutions</span>
+              <span className="gradient-text">AI-Powered Website Design, Branding & Digital Marketing Solutions</span>
             </h1>
 
             {/* Description */}
             <p className="text-muted-foreground text-lg md:text-xl leading-relaxed mb-8 max-w-xl">
               Hi, I'm <span className="text-foreground font-semibold">Bhuwan Sharma</span>, founder of WebExpo & VR Property Expo.
-              I help businesses grow digitally using AI-powered websites, branding, and marketing content — fast, affordable, and professional.
+              I help businesses grow digitally using AI-powered website design, logo branding kits, and marketing content — delivered in 48 hours, affordable, and professional.
             </p>
 
             {/* Stats */}

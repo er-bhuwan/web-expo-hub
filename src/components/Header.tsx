@@ -28,7 +28,7 @@ const Header = () => {
               <span className="text-primary-foreground font-bold text-lg">W</span>
             </div>
             <div>
-              <h1 className="font-space font-bold text-foreground text-lg">WebExpo</h1>
+              <span className="font-space font-bold text-foreground text-lg">WebExpo</span>
               <p className="text-muted-foreground text-xs">Digital Solutions</p>
             </div>
           </div>

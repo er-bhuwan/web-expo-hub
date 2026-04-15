@@ -81,18 +81,14 @@ const ServicesSection = () => {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
-              href="https://call.whatsapp.com/video/qD0vCiZUvL3gytZGZlxZmc"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#consultation"
               className="inline-flex items-center gap-2 bg-gradient-to-r from-gold-dark via-gold to-gold-light text-primary-foreground font-bold px-8 py-4 rounded-xl hover:shadow-[0_0_30px_hsl(var(--gold)/0.5)] transition-all duration-300 hover:scale-105"
             >
               <Video className="w-5 h-5" />
               Start Video Consultation
             </a>
             <a
-              href="https://call.whatsapp.com/video/qD0vCiZUvL3gytZGZlxZmc"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#consultation"
               className="inline-flex items-center gap-2 border-2 border-gold text-gold font-bold px-8 py-4 rounded-xl hover:bg-gold/10 transition-all duration-300"
             >
               <Headphones className="w-5 h-5" />

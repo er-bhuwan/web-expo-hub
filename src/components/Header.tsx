@@ -46,9 +46,11 @@ const Header = () => {
               <span className="w-2 h-2 bg-gold rounded-full animate-pulse" />
               Trusted by 50+ Brands
             </span>
-            <Button variant="gold" size="sm">
-               Video Consultation
-            </Button>
+            <a href="#consultation">
+              <Button variant="gold" size="sm">
+                Video Consultation
+              </Button>
+            </a>
           </div>
 
           {/* Mobile Menu Button */}
@@ -63,9 +65,11 @@ const Header = () => {
               {navLinks.map(link => <a key={link.href} href={link.href} className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium" onClick={() => setMobileMenuOpen(false)}>
                   {link.label}
                 </a>)}
-              <Button variant="gold" size="sm" className="mt-2">
-                Book Consultation
-              </Button>
+              <a href="#consultation" onClick={() => setMobileMenuOpen(false)}>
+                <Button variant="gold" size="sm" className="mt-2">
+                  Book Consultation
+                </Button>
+              </a>
             </nav>
           </div>}
       </div>

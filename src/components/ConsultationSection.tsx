@@ -2,10 +2,17 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Calendar, Clock, Video, MessageSquare, Send, User, Mail, Phone, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { z } from "zod";
 
-// CONFIGURATION - Replace these with your actual values
-const GOOGLE_SCRIPT_URL = ""; // Your Google Apps Script Web App URL
-const WHATSAPP_NUMBER = "917597347677"; // Your WhatsApp number
+const QUALIFY_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/qualify-lead`;
+
+const leadSchema = z.object({
+  name: z.string().trim().min(1, "Name required").max(100),
+  email: z.string().trim().email("Invalid email").max(200),
+  phone: z.string().trim().max(30).optional().or(z.literal("")),
+  service: z.string().min(1, "Pick a service").max(100),
+  message: z.string().trim().max(2000).optional().or(z.literal("")),
+});
 
 const ConsultationSection = () => {
   const {
@@ -19,57 +26,30 @@ const ConsultationSection = () => {
     service: "",
     message: ""
   });
-  const sendToGoogleSheets = async () => {
-    if (!GOOGLE_SCRIPT_URL) {
-      console.log("Google Script URL not configured");
-      return;
-    }
-    try {
-      await fetch(GOOGLE_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          ...formData,
-          timestamp: new Date().toISOString()
-        })
-      });
-    } catch (error) {
-      console.error("Error sending to Google Sheets:", error);
-    }
-  };
-  const sendToWhatsApp = () => {
-    if (!WHATSAPP_NUMBER) {
-      console.log("WhatsApp number not configured");
-      return;
-    }
-    const message = `🔔 *New Consultation Request*
-    
-👤 *Name:* ${formData.name}
-📧 *Email:* ${formData.email}
-📱 *Phone:* ${formData.phone}
-🎯 *Service:* ${formData.service}
-💬 *Message:* ${formData.message}
-
-📅 *Submitted:* ${new Date().toLocaleString()}`;
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, "_blank");
-  };
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const parsed = leadSchema.safeParse(formData);
+    if (!parsed.success) {
+      toast({ title: "Check the form", description: parsed.error.issues[0].message, variant: "destructive" });
+      return;
+    }
     setIsSubmitting(true);
     try {
-      // Send to Google Sheets
-      await sendToGoogleSheets();
-
-      // Send to WhatsApp
-      sendToWhatsApp();
-      toast({
-        title: "Consultation Request Sent!",
-        description: "I'll get back to you within 24 hours."
+      const res = await fetch(QUALIFY_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+        },
+        body: JSON.stringify({ ...parsed.data, source: "form" }),
       });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error ?? "Failed");
+      toast({
+        title: "✨ Request received!",
+        description: data?.qualification?.reply ?? "I'll get back to you within 24 hours.",
+      });
+      if (data?.ownerWa) window.open(data.ownerWa, "_blank");
       setFormData({
         name: "",
         email: "",

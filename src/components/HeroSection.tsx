@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Sparkles, Star } from "lucide-react";
+import { Sparkles, Star, MessageCircle, Search } from "lucide-react";
 import profileImage from "@/assets/bhuwan-sharma.jpg";
 const HeroSection = () => {
   const stats = [{
@@ -34,7 +34,7 @@ const HeroSection = () => {
 
             {/* Headline */}
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold font-space leading-tight mb-6">
-              <span className="text-foreground">Launch & Grow Your Business with Ready-to-Use</span>
+              <span className="text-foreground">Website Developer & AI Automation Expert in Udaipur —</span>
               <br />
               <span className="gradient-text">AI-Powered Website Design, Branding & Digital Marketing Solutions</span>
             </h1>
@@ -54,7 +54,7 @@ const HeroSection = () => {
             </div>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-wrap gap-3">
               <Button variant="hero" asChild>
                 <a href="#consultation">
                   <Star className="w-5 h-5" />
@@ -62,9 +62,19 @@ const HeroSection = () => {
                 </a>
               </Button>
               <Button variant="heroOutline" asChild>
-                <a href="#work">
-                  <Sparkles className="w-5 h-5" />
-                  View My Work
+                <a
+                  href="https://wa.me/917597347677?text=Hi!%20I'd%20like%20a%20free%20website%20audit."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle className="w-5 h-5" />
+                  WhatsApp Now
+                </a>
+              </Button>
+              <Button variant="goldOutline" size="lg" asChild>
+                <a href="#consultation">
+                  <Search className="w-5 h-5" />
+                  Get Free Website Audit
                 </a>
               </Button>
             </div>

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 const packages = [
   {
     icon: Zap,
-    name: "48-Hour Website Launch Pack",
+    name: "Starter — 48-Hour Website",
     price: "$499",
     priceInr: "₹14,999",
     delivery: "48 hours",
@@ -23,7 +23,7 @@ const packages = [
   },
   {
     icon: Instagram,
-    name: "Social Media Growth Pack",
+    name: "Business — Social Media Growth",
     price: "$350–$700",
     priceInr: "₹9,999 – ₹19,999",
     delivery: "30 days",
@@ -41,7 +41,7 @@ const packages = [
   },
   {
     icon: Home,
-    name: "Real Estate Virtual Showcase",
+    name: "Premium — Real Estate Virtual Showcase",
     price: "$800–$1,500",
     priceInr: "₹24,999 – ₹49,999",
     delivery: "5-7 days",

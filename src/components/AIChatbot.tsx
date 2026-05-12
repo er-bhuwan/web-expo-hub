@@ -128,7 +128,7 @@ const AIChatbot = () => {
         <button
           onClick={() => setOpen(true)}
           aria-label="Open AI chat"
-          className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-gradient-to-br from-gold-dark via-gold to-gold-light shadow-[0_0_30px_hsl(38_92%_50%/0.5)] flex items-center justify-center hover:scale-110 transition-transform"
+          className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-gold-dark via-gold to-gold-light shadow-[0_0_30px_hsl(38_92%_50%/0.5)] flex items-center justify-center hover:scale-110 transition-transform"
         >
           <MessageCircle className="w-6 h-6 text-primary-foreground" />
           <span className="absolute -top-1 -right-1 bg-background border border-gold rounded-full px-1.5 py-0.5 text-[10px] text-gold flex items-center gap-0.5">
@@ -138,7 +138,7 @@ const AIChatbot = () => {
       )}
 
       {open && (
-        <div className="fixed bottom-6 right-6 z-50 w-[calc(100vw-3rem)] sm:w-96 h-[70vh] sm:h-[600px] bg-card border border-border rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+        <div className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 w-[calc(100vw-2rem)] sm:w-96 h-[65vh] sm:h-[600px] bg-card border border-border rounded-2xl shadow-2xl flex flex-col overflow-hidden">
           <div className="bg-gradient-to-r from-gold-dark via-gold to-gold-light p-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="w-9 h-9 rounded-full bg-background/20 flex items-center justify-center">

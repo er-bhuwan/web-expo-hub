@@ -10,8 +10,14 @@ const Header = () => {
     href: "#services",
     label: "Services"
   }, {
+    href: "#problems",
+    label: "Solutions"
+  }, {
     href: "#work",
     label: "Portfolio"
+  }, {
+    href: "#testimonials",
+    label: "Reviews"
   }, {
     href: "#packages",
     label: "Packages"

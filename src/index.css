@@ -6,69 +6,70 @@
 
 @layer base {
   :root {
-    --background: 222 47% 8%;
-    --foreground: 210 40% 98%;
+    /* Light professional theme: Cloud White + Blue */
+    --background: 210 20% 99%;
+    --foreground: 222 47% 11%;
 
-    --card: 222 47% 11%;
-    --card-foreground: 210 40% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
 
-    --popover: 222 47% 11%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
 
-    --primary: 38 92% 50%;
-    --primary-foreground: 222 47% 8%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 222 30% 18%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 214 32% 94%;
+    --secondary-foreground: 222 47% 11%;
 
-    --muted: 222 30% 15%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 214 32% 94%;
+    --muted-foreground: 215 16% 40%;
 
-    --accent: 38 92% 50%;
-    --accent-foreground: 222 47% 8%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 222 30% 20%;
-    --input: 222 30% 20%;
-    --ring: 38 92% 50%;
+    --border: 214 20% 88%;
+    --input: 214 20% 88%;
+    --ring: 217 91% 60%;
 
     --radius: 0.75rem;
 
-    /* Custom tokens */
-    --gold: 38 92% 50%;
-    --gold-light: 45 93% 60%;
-    --gold-dark: 35 90% 40%;
-    --navy: 222 47% 8%;
-    --navy-light: 222 40% 15%;
-    --navy-lighter: 222 35% 22%;
+    /* Brand accent tokens (kept names for compatibility) */
+    --gold: 217 91% 60%;
+    --gold-light: 213 94% 68%;
+    --gold-dark: 224 76% 48%;
+    --navy: 222 47% 11%;
+    --navy-light: 214 32% 94%;
+    --navy-lighter: 210 20% 99%;
 
     /* Gradients */
     --gradient-gold: linear-gradient(135deg, hsl(var(--gold-dark)), hsl(var(--gold)), hsl(var(--gold-light)));
-    --gradient-text: linear-gradient(135deg, hsl(var(--gold)), hsl(var(--gold-light)));
-    --gradient-card: linear-gradient(145deg, hsl(var(--navy-light)), hsl(var(--card)));
-    --gradient-hero: radial-gradient(ellipse at 30% 20%, hsl(222 47% 15% / 0.8), hsl(var(--background)));
-    
+    --gradient-text: linear-gradient(135deg, hsl(var(--gold-dark)), hsl(var(--gold)));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(214 32% 97%));
+    --gradient-hero: radial-gradient(ellipse at 30% 20%, hsl(217 91% 95% / 0.9), hsl(var(--background)));
+
     /* Shadows */
-    --shadow-gold: 0 0 40px hsl(var(--gold) / 0.3);
-    --shadow-card: 0 10px 40px hsl(0 0% 0% / 0.3);
-    --shadow-glow: 0 0 60px hsl(var(--gold) / 0.2);
+    --shadow-gold: 0 10px 40px hsl(var(--gold) / 0.25);
+    --shadow-card: 0 10px 30px hsl(222 47% 20% / 0.08);
+    --shadow-glow: 0 0 60px hsl(var(--gold) / 0.25);
 
     /* Sidebar */
-    --sidebar-background: 222 47% 8%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 38 92% 50%;
-    --sidebar-primary-foreground: 222 47% 8%;
-    --sidebar-accent: 222 30% 18%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 222 30% 20%;
-    --sidebar-ring: 38 92% 50%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 214 32% 94%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 20% 88%;
+    --sidebar-ring: 217 91% 60%;
   }
 
   .dark {
-    --background: 222 47% 8%;
-    --foreground: 210 40% 98%;
+    --background: 210 20% 99%;
+    --foreground: 222 47% 11%;
   }
 }
 
